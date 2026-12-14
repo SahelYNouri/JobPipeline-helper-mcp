@@ -18,6 +18,12 @@ When Muse asks for credentials, use its secure credential entry (never paste the
 - `GITHUB_TOKEN`: a fine-grained personal access token. GitHub, then Settings, Developer settings,
   Fine-grained tokens. Repository access: only your job pipeline repo. Permissions: **Actions: Read and write**.
 - `GITHUB_REPO`: `your-username/your-repo-name`
+- `GITHUB_REF` (optional): the branch to run on. Leave it out: the server asks GitHub for
+  the repo's default branch (for you, `master`).
+
+Proxy settings on the machine running the server are handled for you: unusable values
+(like `socks5://...`) are skipped instead of crashing. Set `JOB_HELPER_NO_PROXY=1` to
+ignore proxies entirely.
 
 If your pipeline repo is private (recommended, since it holds your resume), Muse can't
 `pip install` from it. Copy just this `mcp_server` folder into its own small **public** repo
